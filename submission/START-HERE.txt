@@ -1,0 +1,39 @@
+RODIC SITE INSPECTION - VERSION 1.0.3 PREPARATION
+DRAFT: NOT READY TO SEND FOR EXTERNAL EVALUATION
+
+The reports are updated; the PDF remains an earlier v1.0.1 draft. A public HTTPS evaluation service and the
+release-signed APK are not yet issued. This folder deliberately contains no
+substitute debug APK under a release filename.
+
+Required before sending to Rodic:
+1. Supply an authorized hosting environment, public hostname, and evaluation
+   period. Deploy the prepared persistent services in deploy/.
+2. Verify portal/API and reviewer accounts from outside the development network.
+3. Build the release APK against the verified HTTPS origin using the existing
+   external private signing identity. Never include that identity in this folder.
+4. Verify installation and core workflow using this exact release APK, including
+   real assignment notification, camera, GPS and offline/restart synchronization.
+   Record unverified checks honestly; no automatic phone reboot is required.
+5. Issue the public URL, private reviewer credentials and availability period.
+   Update the PDF, verification report, build-status.json and checksums.
+
+After those steps, a reviewer should be able to:
+- Install the APK without Android Studio or debugging.
+- Sign in as engineer online, then tap Sync now to download assigned RFIs.
+- Follow the PDF's panel checklist: airplane mode, three camera photos, GPS or
+  a truthful unavailable reason, notes and decision, then Save on this phone.
+- Close/restart, unlock, restore internet, and check one accepted inspection and
+  three photos in portal View. Repeat sync and confirm unchanged IDs/counts.
+- For Settings > Force stop, reopen the app before expecting background work.
+
+Do not uninstall or clear data with pending work. A release-signed APK cannot
+replace a debug-signed installation in place. Use a fresh reviewer device/profile
+for release validation. Later releases must retain the release signing identity.
+
+For the author now: artifacts/rodic-demo.apk is the refreshed DEBUG APK for
+local manual testing. Follow MANUAL_TESTING.md from the repository root.
+The detailed local startup and accounts are in README.md.
+
+Variant D: three submissions maximum (original plus two resubmissions). A third rejection permanently closes the RFI.
+This folder must not contain private keys, service accounts, signing properties,
+database passwords, development caches or unrelated files.

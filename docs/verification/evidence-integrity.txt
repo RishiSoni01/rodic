@@ -1,0 +1,2 @@
+PASS: d65b2cb8-a2ae-4e8d-89c2-dd6990bd00e3: accepted with 3 unique photos, matching sizes and SHA-256; replay unchanged
+PASS: 7851b91a-4f89-4fef-942b-833dc5dd3b5a: accepted with 3 unique photos, matching sizes and SHA-256; replay unchanged

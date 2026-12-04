@@ -1,0 +1,225 @@
+ Image rodic-backend Building 
+ Image rodic-portal Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.13kB done
+#1 DONE 0.0s
+
+#2 [backend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 785B done
+#2 DONE 0.0s
+
+#3 [portal internal] load build definition from Dockerfile
+#3 transferring dockerfile: 420B done
+#3 DONE 0.0s
+
+#4 [portal internal] load metadata for docker.io/library/node:24.12.0-alpine
+#4 ...
+
+#5 [backend internal] load metadata for docker.io/library/maven:3.9.11-eclipse-temurin-21
+#5 DONE 0.5s
+
+#6 [portal internal] load metadata for docker.io/library/nginx:1.28.0-alpine
+#6 ...
+
+#7 [auth] library/nginx:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#8 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#8 DONE 0.0s
+
+#9 [auth] library/node:pull token for registry-1.docker.io
+#9 DONE 0.0s
+
+#10 [backend internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#10 ...
+
+#4 [portal internal] load metadata for docker.io/library/node:24.12.0-alpine
+#4 DONE 4.0s
+
+#6 [portal internal] load metadata for docker.io/library/nginx:1.28.0-alpine
+#6 DONE 4.0s
+
+#10 [backend internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#10 DONE 4.0s
+
+#11 [portal internal] load .dockerignore
+#11 transferring context: 58B done
+#11 DONE 0.0s
+
+#12 [backend internal] load .dockerignore
+#12 transferring context: 56B done
+#12 DONE 0.0s
+
+#13 [backend build 1/6] FROM docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237
+#13 resolve docker.io/library/maven:3.9.11-eclipse-temurin-21@sha256:6fdc855a6ed81d288ca7ca37ac6ff5e9308b612485c0801d70b25a858c83d237 0.0s done
+#13 DONE 0.0s
+
+#14 [backend stage-1 1/5] FROM docker.io/library/eclipse-temurin:21-jre@sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7
+#14 resolve docker.io/library/eclipse-temurin:21-jre@sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7 0.0s done
+#14 DONE 0.1s
+
+#15 [portal stage-1 1/3] FROM docker.io/library/nginx:1.28.0-alpine@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284
+#15 resolve docker.io/library/nginx:1.28.0-alpine@sha256:30f1c0d78e0ad60901648be663a710bdadf19e4c10ac6782c235200619158284 0.0s done
+#15 DONE 0.1s
+
+#16 [portal build 1/6] FROM docker.io/library/node:24.12.0-alpine@sha256:c921b97d4b74f51744057454b306b418cf693865e73b8100559189605f6955b8
+#16 resolve docker.io/library/node:24.12.0-alpine@sha256:c921b97d4b74f51744057454b306b418cf693865e73b8100559189605f6955b8 0.1s done
+#16 DONE 0.1s
+
+#17 [backend internal] load build context
+#17 transferring context: 5.45kB 0.0s done
+#17 DONE 0.0s
+
+#18 [portal internal] load build context
+#18 transferring context: 21.64kB 0.0s done
+#18 DONE 0.0s
+
+#19 [portal build 3/6] COPY package*.json ./
+#19 CACHED
+
+#20 [portal build 2/6] WORKDIR /app
+#20 CACHED
+
+#21 [portal build 4/6] RUN --mount=type=cache,target=/root/.npm npm ci --registry="https://registry.npmjs.org" --no-audit --no-fund --fetch-timeout=120000
+#21 CACHED
+
+#22 [backend build 2/6] WORKDIR /src
+#22 CACHED
+
+#23 [backend build 3/6] COPY pom.xml .
+#23 CACHED
+
+#24 [backend build 4/6] RUN printf '<settings><mirrors><mirror><id>build-repository</id><mirrorOf>*</mirrorOf><url>%s</url></mirror></mirrors></settings>' "https://repo.maven.apache.org/maven2" > /tmp/settings.xml
+#24 CACHED
+
+#25 [portal build 5/6] COPY . .
+#25 DONE 0.0s
+
+#26 [backend build 5/6] COPY src src
+#26 DONE 0.0s
+
+#27 [portal build 6/6] RUN npm run build
+#27 0.849 
+#27 0.849 > rodic-portal@1.0.0 build
+#27 0.849 > tsc --noEmit && vite build
+#27 0.849 
+#27 2.453 vite v8.4.0 building client environment for production...
+#27 2.487 transforming...
+#27 2.673 ✓ 15 modules transformed.
+#27 2.754 rendering chunks...
+#27 2.792 computing gzip size...
+#27 2.796 dist/index.html                   0.36 kB │ gzip:  0.27 kB
+#27 2.796 dist/assets/index-6tLG-5Sk.css    5.36 kB │ gzip:  1.86 kB
+#27 2.796 dist/assets/index-DQAWOvzg.js   231.85 kB │ gzip: 72.41 kB
+#27 2.796 
+#27 2.797 ✓ built in 341ms
+#27 2.816 npm notice
+#27 2.816 npm notice New minor version of npm available! 11.6.2 -> 11.21.3
+#27 2.816 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+#27 2.816 npm notice To update run: npm install -g npm@11.21.3
+#27 2.816 npm notice
+#27 DONE 2.8s
+
+#28 [portal stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#28 CACHED
+
+#29 [portal stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#29 DONE 0.0s
+
+#30 [portal] exporting to image
+#30 exporting layers 0.1s done
+#30 exporting manifest sha256:1df88c84962c7211727f6b1a5569efd51b40cee348328d6756373041c802cc56 done
+#30 exporting config sha256:053252f22ec617821972b7d3935c25033bda56b165c48160560d94104d17bdc1
+#30 exporting config sha256:053252f22ec617821972b7d3935c25033bda56b165c48160560d94104d17bdc1 0.0s done
+#30 exporting attestation manifest sha256:cc20a2035f1ea5e400f8b76670eb69fd879e1c1fc254f6aab1b5a7ce8daed0bf 0.0s done
+#30 exporting manifest list sha256:d38bb881b3b865bcb2ced5109b7010114ee5e20e3c82acab56bd3134cc148e2d done
+#30 naming to docker.io/library/rodic-portal:latest done
+#30 unpacking to docker.io/library/rodic-portal:latest 0.0s done
+#30 DONE 0.2s
+
+#31 [portal] resolving provenance for metadata file
+#31 DONE 0.0s
+
+#32 [backend build 6/6] RUN --mount=type=cache,target=/root/.m2 mvn -s /tmp/settings.xml -B -DskipTests package
+#32 1.166 [INFO] Scanning for projects...
+#32 1.409 [INFO] 
+#32 1.409 [INFO] ---------------------< com.rodic:site-inspection >----------------------
+#32 1.410 [INFO] Building site-inspection 1.0.0
+#32 1.410 [INFO]   from pom.xml
+#32 1.410 [INFO] --------------------------------[ jar ]---------------------------------
+#32 2.731 [INFO] 
+#32 2.731 [INFO] --- resources:3.5.0:resources (default-resources) @ site-inspection ---
+#32 2.830 [INFO] Copying 1 resource from src/main/resources to target/classes
+#32 2.839 [INFO] Copying 2 resources from src/main/resources to target/classes
+#32 2.841 [INFO] 
+#32 2.841 [INFO] --- compiler:3.16.0:compile (default-compile) @ site-inspection ---
+#32 3.062 [INFO] Recompiling the module because of changed source code.
+#32 3.072 [INFO] Compiling 8 source files with javac [debug parameters release 21] to target/classes
+#32 4.311 [INFO] /src/src/main/java/com/rodic/site/Notifications.java: /src/src/main/java/com/rodic/site/Notifications.java uses or overrides a deprecated API.
+#32 4.311 [INFO] /src/src/main/java/com/rodic/site/Notifications.java: Recompile with -Xlint:deprecation for details.
+#32 4.311 [INFO] 
+#32 4.311 [INFO] --- resources:3.5.0:testResources (default-testResources) @ site-inspection ---
+#32 4.315 [INFO] skip non existing resourceDirectory /src/src/test/resources
+#32 4.315 [INFO] 
+#32 4.315 [INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ site-inspection ---
+#32 4.326 [INFO] Recompiling the module because of changed dependency.
+#32 4.326 [INFO] Compiling 4 source files with javac [debug parameters release 21] to target/test-classes
+#32 4.750 [INFO] 
+#32 4.750 [INFO] --- surefire:3.6.1:test (default-test) @ site-inspection ---
+#32 4.822 [INFO] Tests are skipped.
+#32 4.822 [INFO] 
+#32 4.822 [INFO] --- jar:3.5.1:jar (default-jar) @ site-inspection ---
+#32 4.967 [INFO] Building jar: /src/target/site-inspection-1.0.0.jar
+#32 5.007 [INFO] 
+#32 5.007 [INFO] --- spring-boot:4.2.0:repackage (repackage) @ site-inspection ---
+#32 5.533 [INFO] Replacing main artifact /src/target/site-inspection-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+#32 5.533 [INFO] The original artifact has been renamed to /src/target/site-inspection-1.0.0.jar.original
+#32 5.533 [INFO] ------------------------------------------------------------------------
+#32 5.533 [INFO] BUILD SUCCESS
+#32 5.533 [INFO] ------------------------------------------------------------------------
+#32 5.534 [INFO] Total time:  4.394 s
+#32 5.535 [INFO] Finished at: 2026-12-03T14:14:59Z
+#32 5.535 [INFO] ------------------------------------------------------------------------
+#32 DONE 5.7s
+
+#33 [backend stage-1 2/5] WORKDIR /app
+#33 CACHED
+
+#34 [backend stage-1 3/5] COPY --from=build /src/target/*.jar app.jar
+#34 DONE 0.2s
+
+#35 [backend stage-1 4/5] COPY --from=build /src/target/classes/com/rodic/site/Healthcheck.class /app/com/rodic/site/Healthcheck.class
+#35 DONE 0.0s
+
+#36 [backend stage-1 5/5] RUN mkdir /evidence && chown 10001:10001 /evidence
+#36 DONE 0.2s
+
+#37 [backend] exporting to image
+#37 exporting layers 3.0s done
+#37 exporting manifest sha256:1c27100b1200824bef06e26698240c1d2aa0c790cbbf4aa301807255659f6d65 done
+#37 exporting config sha256:db14c7f3e78e5b3e9c7982bc09e331ec61a0235c8faa43d9f07d23bdc7706a5b done
+#37 exporting attestation manifest sha256:0be85c4986acadb87d63123ee3713418ff9dd45703e977bf47428d9267202798 0.0s done
+#37 exporting manifest list sha256:5feb866d6e5810093fd84b6d268904a3933b49e1a604203f842ae26748bdf959 done
+#37 naming to docker.io/library/rodic-backend:latest done
+#37 unpacking to docker.io/library/rodic-backend:latest
+#37 unpacking to docker.io/library/rodic-backend:latest 0.4s done
+#37 DONE 3.4s
+
+#38 [backend] resolving provenance for metadata file
+#38 DONE 0.0s
+ Image rodic-backend Built 
+ Image rodic-portal Built 
+time="2026-12-03T19:45:04+05:30" level=warning msg="volume \"rodic_evidence\" already exists but was not created by Docker Compose. Use `external: true` to use an existing volume"
+ Container rodic-db-1 Running 
+ Container rodic-backend-1 Recreate 
+ Container rodic-backend-1 Recreated 
+ Container rodic-portal-1 Recreate 
+ Container rodic-portal-1 Recreated 
+ Container rodic-db-1 Waiting 
+ Container rodic-db-1 Healthy 
+ Container rodic-backend-1 Starting 
+ Container rodic-backend-1 Started 
+ Container rodic-backend-1 Waiting 
+ Container rodic-backend-1 Healthy 
+ Container rodic-portal-1 Starting 
+ Container rodic-portal-1 Started 

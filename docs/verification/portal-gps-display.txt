@@ -1,0 +1,4 @@
+2026-12-04 Asia/Kolkata
+Fixed missing portal GPS display: coordinates, accuracy, capture time and unavailable reason.
+Read-only database check confirmed both the prior online inspection and force-stop inspection have saved GPS coordinates and times.
+Portal TypeScript/Vite build passed. Portal container rebuilt; served JavaScript verified to contain the new fields. No APK/backend/database change.

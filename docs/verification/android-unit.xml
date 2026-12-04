@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rodic.site.ConnectionConfigTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-03T05:44:07.811Z" hostname="rishis-HP-Pavilion-Laptop-15-eg3xxx" time="0.032">
+  <properties/>
+  <testcase name="acceptsServerOriginsAndRejectsAmbiguousDestinations" classname="com.rodic.site.ConnectionConfigTest" time="0.028"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

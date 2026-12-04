@@ -1,0 +1,8 @@
+
+com.rodic.site.DurabilityTest:.
+
+Time: 0.059
+
+OK (1 test)
+
+

@@ -1,0 +1,19 @@
+
+com.rodic.site.SyncScenarioTest:.
+
+Time: 0.256
+
+OK (1 test)
+
+com.rodic.site.SyncScenarioTest:INSPECTION_ID=7851b91a-4f89-4fef-942b-833dc5dd3b5a
+.
+
+Time: 0.069
+
+OK (1 test)
+
+com.rodic.site.SyncScenarioTest:.
+
+Time: 30.427
+
+OK (1 test)

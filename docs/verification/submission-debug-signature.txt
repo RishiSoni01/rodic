@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: c15e6116abcfe811a2d17998fc5245465a269e938786a7d341ca046280013da3
+Signer #1 certificate SHA-1 digest: 697888ecd61939d14cac69f797ff5de3df05c6b9
+Signer #1 certificate MD5 digest: d26789a994bff0dcf67e7dd36bfbdcac
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 5ef79ef0789fb4a4c33f53f7fcb46c3c4c67c3f1ab7a9022aff213009adb5fd1
+Signer #1 public key SHA-1 digest: 4bd6ba6b9ae32c569dd57618919c3ba2d3288ef5
+Signer #1 public key MD5 digest: a93c42e46dff10bdc27882cd04feb35d

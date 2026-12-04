@@ -1,0 +1,12 @@
+
+com.rodic.site.DurabilityTest:.
+com.rodic.site.PhotoSafetyTest:...
+com.rodic.site.CameraCaptureTest:.
+com.rodic.site.GpsCaptureTest:
+com.rodic.site.GpsCaptureTest:
+
+Time: 4.51
+
+OK (6 tests)
+
+

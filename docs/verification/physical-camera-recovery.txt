@@ -1,0 +1,22 @@
+
+com.rodic.site.SyncScenarioTest:.
+
+Time: 1.484
+
+OK (1 test)
+ Container rodic-backend-1 Paused 
+
+com.rodic.site.SyncScenarioTest:INSPECTION_ID=673ce5f4-31a0-4885-b4b1-bd8550210c70
+.
+
+Time: 12.168
+
+OK (1 test)
+ Container rodic-backend-1 Unpaused 
+
+com.rodic.site.SyncScenarioTest:.
+
+Time: 19.209
+
+OK (1 test)
+PASS: 673ce5f4-31a0-4885-b4b1-bd8550210c70: accepted with 3 unique photos, matching sizes and SHA-256; replay unchanged

@@ -1,0 +1,13 @@
+{
+    email {$ACME_EMAIL}
+}
+{$EVALUATION_HOST} {
+    encode gzip
+    @api path /api/* /health
+    handle @api {
+        reverse_proxy backend:8080
+    }
+    handle {
+        reverse_proxy portal:80
+    }
+}

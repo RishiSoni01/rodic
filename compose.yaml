@@ -1,0 +1,71 @@
+services:
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: rodic
+      POSTGRES_PASSWORD: local-admin-only
+    ports: ["127.0.0.1:15432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/01-role.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rodic"]
+      interval: 3s
+      retries: 20
+  backend:
+    build:
+      context: ./backend
+      args:
+        MAVEN_REPOSITORY: ${MAVEN_REPOSITORY:-https://repo.maven.apache.org/maven2}
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/rodic
+      PHOTO_DIR: /evidence
+      DEMO: ${DEMO:-true}
+    ports: ["8080:8080"]
+    volumes: ["evidence:/evidence"]
+    healthcheck:
+      test: [CMD, java, -cp, /app, com.rodic.site.Healthcheck]
+      interval: 30s
+      start_period: 45s
+      retries: 5
+    depends_on:
+      db: {condition: service_healthy}
+  backend-test:
+    profiles: [test]
+    build:
+      context: ./backend
+      target: build
+    environment:
+      DB_URL: jdbc:postgresql://test-db:5432/rodic_test
+      PHOTO_DIR: /tmp/evidence
+    command: [mvn, -B, test]
+    depends_on:
+      test-db: {condition: service_healthy}
+  test-db:
+    profiles: [test]
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: rodic_test
+      POSTGRES_PASSWORD: local-admin-only
+    tmpfs: [/var/lib/postgresql]
+    volumes:
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/01-role.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U postgres -d rodic_test"]
+      interval: 3s
+      retries: 20
+  portal:
+    build:
+      context: ./portal
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
+    ports: ["3000:80"]
+    depends_on:
+      backend: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, wget, -q, --spider, http://127.0.0.1/]
+      interval: 30s
+      retries: 5
+volumes:
+  pgdata:
+  evidence:

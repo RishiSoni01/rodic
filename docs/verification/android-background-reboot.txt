@@ -1,0 +1,14 @@
+
+com.rodic.site.SyncScenarioTest:.
+
+Time: 0.376
+
+OK (1 test)
+
+com.rodic.site.SyncScenarioTest:INSPECTION_ID=d65b2cb8-a2ae-4e8d-89c2-dd6990bd00e3
+.
+
+Time: 0.076
+
+OK (1 test)
+PASS: d65b2cb8-a2ae-4e8d-89c2-dd6990bd00e3: accepted with 3 unique photos before app reopening; replay unchanged

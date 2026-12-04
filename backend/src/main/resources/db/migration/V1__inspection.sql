@@ -1,0 +1,17 @@
+CREATE TABLE app_user (id text PRIMARY KEY, name text NOT NULL, role text NOT NULL CHECK(role IN ('CONTRACTOR','ENGINEER','ADMIN')), password text NOT NULL);
+CREATE TABLE rfi (id uuid PRIMARY KEY, number bigint GENERATED ALWAYS AS IDENTITY UNIQUE, owner text NOT NULL REFERENCES app_user, package_name text NOT NULL, chainage_from integer NOT NULL CHECK(chainage_from>=0), chainage_to integer NOT NULL, layer text NOT NULL CHECK(layer IN ('Embankment','Subgrade','GSB','WMM','DBM','BC')), description text NOT NULL, latitude double precision, longitude double precision, status text NOT NULL DEFAULT 'Draft' CHECK(status IN ('Draft','Submitted','Inspected','Approved','Rejected')), revision integer NOT NULL DEFAULT 1, round integer NOT NULL DEFAULT 0, assignment_version integer NOT NULL DEFAULT 1, engineers text[] NOT NULL DEFAULT '{}', locked boolean NOT NULL DEFAULT false, submitted_at timestamptz, updated_at timestamptz NOT NULL DEFAULT now(), CHECK(chainage_to>=chainage_from));
+CREATE TABLE inspection (id uuid PRIMARY KEY, rfi_id uuid NOT NULL REFERENCES rfi, actor text NOT NULL REFERENCES app_user, fingerprint text NOT NULL, manifest jsonb NOT NULL, outcome text NOT NULL DEFAULT 'STAGING' CHECK(outcome IN ('STAGING','ACCEPTED','CONFLICT')), message text, round integer NOT NULL, device_time timestamptz NOT NULL, received_at timestamptz NOT NULL DEFAULT now(), finalized_at timestamptz, late boolean NOT NULL DEFAULT false, clock_suspect boolean NOT NULL DEFAULT false);
+CREATE UNIQUE INDEX one_accepted_per_round ON inspection(rfi_id,round) WHERE outcome='ACCEPTED';
+CREATE TABLE photo (id uuid PRIMARY KEY, inspection_id uuid REFERENCES inspection, rfi_id uuid REFERENCES rfi, sha256 text NOT NULL, bytes bigint NOT NULL, CHECK((inspection_id IS NULL)<>(rfi_id IS NULL)));
+CREATE TABLE audit (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, actor text NOT NULL, entity text NOT NULL, entity_id text NOT NULL, action text NOT NULL, old_value jsonb, new_value jsonb, occurred_at timestamptz NOT NULL DEFAULT clock_timestamp());
+CREATE FUNCTION audit_change() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public,pg_temp AS $$ BEGIN INSERT INTO audit(actor,entity,entity_id,action,old_value,new_value) VALUES(coalesce(nullif(current_setting('rodic.actor',true),''),'system'),TG_TABLE_NAME,NEW.id::text,TG_OP,CASE WHEN TG_OP='UPDATE' THEN to_jsonb(OLD) END,to_jsonb(NEW)); RETURN NEW; END $$;
+CREATE TRIGGER rfi_audit AFTER INSERT OR UPDATE ON rfi FOR EACH ROW EXECUTE FUNCTION audit_change();
+CREATE TRIGGER inspection_audit AFTER INSERT OR UPDATE ON inspection FOR EACH ROW EXECUTE FUNCTION audit_change();
+CREATE TRIGGER photo_audit AFTER INSERT OR UPDATE ON photo FOR EACH ROW EXECUTE FUNCTION audit_change();
+CREATE FUNCTION deny_audit_mutation() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'Audit history is append-only'; END $$;
+CREATE TRIGGER immutable_audit BEFORE UPDATE OR DELETE OR TRUNCATE ON audit FOR EACH STATEMENT EXECUTE FUNCTION deny_audit_mutation();
+CREATE TABLE device_token(actor text NOT NULL REFERENCES app_user, token text PRIMARY KEY);
+CREATE TABLE notification(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, actor text NOT NULL, rfi_id uuid NOT NULL REFERENCES rfi, sent boolean NOT NULL DEFAULT false, attempts integer NOT NULL DEFAULT 0);
+GRANT SELECT,INSERT,UPDATE ON app_user,rfi,inspection,photo,device_token,notification TO rodic_app;
+GRANT SELECT ON audit TO rodic_app;
+GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO rodic_app;

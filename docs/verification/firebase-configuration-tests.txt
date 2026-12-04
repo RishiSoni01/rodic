@@ -1,0 +1,8 @@
+test_mismatched_project_writes_nothing (test_configure_firebase.ConfigurationTest.test_mismatched_project_writes_nothing) ... ok
+test_private_material_stays_out_of_android_properties (test_configure_firebase.ConfigurationTest.test_private_material_stays_out_of_android_properties) ... ok
+test_wrong_package_writes_nothing (test_configure_firebase.ConfigurationTest.test_wrong_package_writes_nothing) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

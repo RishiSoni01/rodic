@@ -1,0 +1,10 @@
+services:
+  backend:
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /run/rodic-secrets/firebase.json
+    volumes:
+      - firebase_credentials:/run/rodic-secrets:ro
+volumes:
+  firebase_credentials:
+    external: true
+    name: rodic_firebase_credentials

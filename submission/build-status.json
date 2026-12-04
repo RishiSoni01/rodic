@@ -1,0 +1,19 @@
+{
+  "version": "1.0.3",
+  "version_code": 4,
+  "variant": "D",
+  "submission_ready": false,
+  "public_portal": null,
+  "public_api": null,
+  "release_apk": null,
+  "development_apk": "artifacts/rodic-demo.apk",
+  "development_apk_sha256": "cf80430c32f59eccde2b652f200e04cf307627fae5072d81abba9ffe4eced772",
+  "development_apk_bytes": 20105245,
+  "reviewer_password_issued": false,
+  "build_date": "2026-12-04",
+  "minimum_android": "8.0 (API 26)",
+  "guide_pages": 10,
+  "guide_visually_checked": true,
+  "guide_version": "1.0.3",
+  "guide_refresh_required": true
+}

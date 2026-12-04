@@ -1,0 +1,160 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.rodic:site-inspection >----------------------
+[INFO] Building site-inspection 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ site-inspection ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ site-inspection ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ site-inspection ---
+[INFO] skip non existing resourceDirectory /home/rishis/Documents/rodic /backend/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ site-inspection ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /home/rishis/Documents/rodic /backend/src/test/java/com/rodic/site/IntegrationTest.java: /home/rishis/Documents/rodic /backend/src/test/java/com/rodic/site/IntegrationTest.java uses unchecked or unsafe operations.
+[INFO] /home/rishis/Documents/rodic /backend/src/test/java/com/rodic/site/IntegrationTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ site-inspection ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.rodic.site.HttpRegressionTest
+02:19:36.589 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.rodic.site.HttpRegressionTest]: HttpRegressionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+02:19:36.694 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.rodic.site.Application for test class com.rodic.site.HttpRegressionTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-04T02:19:37.218+05:30  INFO 765898 --- [           main] com.rodic.site.HttpRegressionTest        : Starting HttpRegressionTest using Java 21.0.5 with PID 765898 (started by rishis in /home/rishis/Documents/rodic /backend)
+2026-12-04T02:19:37.219+05:30  INFO 765898 --- [           main] com.rodic.site.HttpRegressionTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-04T02:19:37.980+05:30  INFO 765898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-04T02:19:37.991+05:30  INFO 765898 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-04T02:19:37.991+05:30  INFO 765898 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-04T02:19:38.019+05:30  INFO 765898 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 784 ms
+2026-12-04T02:19:38.392+05:30  INFO 765898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:15433/rodic_regression (PostgreSQL 18.7)
+2026-12-04T02:19:38.445+05:30  INFO 765898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-04T02:19:38.450+05:30  INFO 765898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.019s)
+2026-12-04T02:19:38.468+05:30  INFO 765898 --- [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-04T02:19:38.546+05:30  INFO 765898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-04T02:19:38.567+05:30  INFO 765898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - inspection"
+2026-12-04T02:19:38.649+05:30  INFO 765898 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - notification token cleanup"
+2026-12-04T02:19:38.666+05:30  INFO 765898 --- [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.068s)
+2026-12-04T02:19:38.900+05:30  INFO 765898 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-12-04T02:19:39.351+05:30  INFO 765898 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 34385 (http) with context path '/'
+2026-12-04T02:19:39.358+05:30  INFO 765898 --- [           main] com.rodic.site.HttpRegressionTest        : Started HttpRegressionTest in 2.339 seconds (process running for 3.452)
+2026-12-04T02:19:39.367+05:30  INFO 765898 --- [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-04T02:19:39.402+05:30  INFO 765898 --- [   scheduling-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@555bad98
+2026-12-04T02:19:39.405+05:30  INFO 765898 --- [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/tmp/rodic-m2/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-04T02:19:40.345+05:30  INFO 765898 --- [0-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-04T02:19:40.346+05:30  INFO 765898 --- [0-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-04T02:19:40.347+05:30  INFO 765898 --- [0-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.163 s -- in com.rodic.site.HttpRegressionTest
+[INFO] Running com.rodic.site.NotificationTest
+2026-12-04T02:19:42.618+05:30  INFO 765898 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.rodic.site.NotificationTest]: NotificationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-04T02:19:42.620+05:30  INFO 765898 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.rodic.site.Application for test class com.rodic.site.NotificationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-04T02:19:42.678+05:30  INFO 765898 --- [           main] com.rodic.site.NotificationTest          : Starting NotificationTest using Java 21.0.5 with PID 765898 (started by rishis in /home/rishis/Documents/rodic /backend)
+2026-12-04T02:19:42.679+05:30  INFO 765898 --- [           main] com.rodic.site.NotificationTest          : No active profile set, falling back to 1 default profile: "default"
+2026-12-04T02:19:42.831+05:30  INFO 765898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:15433/rodic_regression (PostgreSQL 18.7)
+2026-12-04T02:19:42.857+05:30  INFO 765898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.011s)
+2026-12-04T02:19:42.878+05:30  INFO 765898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 2
+2026-12-04T02:19:42.880+05:30  INFO 765898 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-04T02:19:42.943+05:30  INFO 765898 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-12-04T02:19:43.079+05:30  INFO 765898 --- [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-04T02:19:43.080+05:30  INFO 765898 --- [           main] com.rodic.site.NotificationTest          : Started NotificationTest in 0.453 seconds (process running for 7.173)
+2026-12-04T02:19:43.091+05:30  INFO 765898 --- [   scheduling-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@64139952
+2026-12-04T02:19:43.092+05:30  INFO 765898 --- [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.842 s -- in com.rodic.site.NotificationTest
+[INFO] Running com.rodic.site.PolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.rodic.site.PolicyTest
+[INFO] Running com.rodic.site.IntegrationTest
+2026-12-04T02:19:43.496+05:30  INFO 765898 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.rodic.site.IntegrationTest]: IntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-04T02:19:43.503+05:30  INFO 765898 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.rodic.site.Application for test class com.rodic.site.IntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-04T02:19:43.540+05:30  INFO 765898 --- [           main] com.rodic.site.IntegrationTest           : Starting IntegrationTest using Java 21.0.5 with PID 765898 (started by rishis in /home/rishis/Documents/rodic /backend)
+2026-12-04T02:19:43.541+05:30  INFO 765898 --- [           main] com.rodic.site.IntegrationTest           : No active profile set, falling back to 1 default profile: "default"
+2026-12-04T02:19:43.688+05:30  INFO 765898 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:15433/rodic_regression (PostgreSQL 18.7)
+2026-12-04T02:19:43.717+05:30  INFO 765898 --- [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.008s)
+2026-12-04T02:19:43.738+05:30  INFO 765898 --- [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 2
+2026-12-04T02:19:43.740+05:30  INFO 765898 --- [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-04T02:19:43.775+05:30  INFO 765898 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name users
+2026-12-04T02:19:43.859+05:30  INFO 765898 --- [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-04T02:19:43.859+05:30  INFO 765898 --- [           main] com.rodic.site.IntegrationTest           : Started IntegrationTest in 0.345 seconds (process running for 7.953)
+2026-12-04T02:19:43.871+05:30  INFO 765898 --- [   scheduling-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@7500ff32
+2026-12-04T02:19:43.872+05:30  INFO 765898 --- [   scheduling-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+[ERROR] Tests run: 14, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 2.007 s <<< FAILURE! -- in com.rodic.site.IntegrationTest
+[ERROR] com.rodic.site.IntegrationTest.changedRequestPreservesActualConflictPhotoAndExposesPhotoAudit -- Time elapsed: 0.083 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Photo upload must be visible in request audit history ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:232)
+	at com.rodic.site.IntegrationTest.changedRequestPreservesActualConflictPhotoAndExposesPhotoAudit(IntegrationTest.java:346)
+
+[ERROR] com.rodic.site.IntegrationTest.unchangedAssignmentDoesNotInvalidateOfflineInspectionOrNotifyAgain -- Time elapsed: 0.014 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2> but was: <3>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1199)
+	at com.rodic.site.IntegrationTest.unchangedAssignmentDoesNotInvalidateOfflineInspectionOrNotifyAgain(IntegrationTest.java:282)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   IntegrationTest.changedRequestPreservesActualConflictPhotoAndExposesPhotoAudit:346 Photo upload must be visible in request audit history ==> expected: <true> but was: <false>
+[ERROR]   IntegrationTest.unchangedAssignmentDoesNotInvalidateOfflineInspectionOrNotifyAgain:282 expected: <2> but was: <3>
+[INFO] 
+[ERROR] Tests run: 23, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  12.896 s
+[INFO] Finished at: 2026-12-04T02:19:45+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project site-inspection: There are test failures.
+[ERROR] 
+[ERROR] See /home/rishis/Documents/rodic /backend/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
